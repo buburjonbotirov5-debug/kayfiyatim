@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mening Kayfiyatim</title>
+    <style>
+        :root {
+            --primary-color: #8b5cf6;
+            --primary-hover: #7c3aed;
+            --bg-color: #fdf4ff;
+            --card-bg: #ffffff;
+            --text-color: #1f2937;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 500px;
+            background: var(--card-bg);
+            padding: 25px;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+            box-sizing: border-box;
+            margin-top: 20px;
+        }
+
+        h1 {
+            text-align: center;
+            color: var(--primary-color);
+            margin-bottom: 5px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #6b7280;
+            font-size: 0.9rem;
+            margin-bottom: 5px;
+        }
+
+        .author {
+            text-align: center;
+            font-size: 0.85rem;
+            color: #4b5563;
+            margin-bottom: 25px;
+            font-weight: 500;
+        }
+
+        /* Kayfiyat tanlash tugmalari */
+        .mood-selector {
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .mood-btn {
+            background: #f3f4f6;
+            border: 2px solid transparent;
+            border-radius: 12px;
+            padding: 12px 5px;
+            flex: 1;
+            font-size: 1.8rem;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            text-align: center;
+        }
+
+        .mood-btn:hover {
+            transform: translateY(-3px);
+            background: #e5e7eb;
+        }
+
+        .mood-btn.selected {
+            border-color: var(--primary-color);
+            background: #ede9fe;
+        }
+
+        /* Izoh yozish qismi */
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 0.9rem;
+            margin-bottom: 6px;
+            color: #4b5563;
+            font-weight: 500;
+        }
+
+        textarea {
+            width: 100%;
+            padding: 12px;
+            box-sizing: border-box;
+            border: 1px solid #d1d5db;
+            border-radius: 10px;
+            font-size: 0.95rem;
+            resize: none;
+            height: 80px;
+            outline: none;
+            font-family: inherit;
+        }
+
+        textarea:focus {
+            border-color: var(--primary-color);
+        }
+
+        .save-btn {
+            width: 100%;
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 12px;
+            font-size: 1rem;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: background-color 0.2s;
+        }
+
+        .save-btn:hover {
+            background-color: var(--primary-hover);
+        }
+
+        /* Tarix va ro'yxat qismi */
+        .history-section {
+            margin-top: 30px;
+        }
+
+        .history-section h3 {
+            font-size: 1.1rem;
+            color: #374151;
+            border-bottom: 2px solid #f3f4f6;
+            padding-bottom: 8px;
+            margin-bottom: 15px;
+        }
+
+        .history-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            max-height: 250px;
+            overflow-y: auto;
+        }
+
+        .history-item {
+            background: #f9fafb;
+            padding: 12px 15px;
+            border-radius: 10px;
+            border: 1px solid #e5e7eb;
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+        }
+
+        .history-mood {
+            font-size: 1.5rem;
+        }
+
+        .history-content {
+            flex: 1;
+        }
+
+        .history-date {
+            font-size: 0.75rem;
+            color: #9ca3af;
+            margin-bottom: 2px;
+        }
+
+        .history-note {
+            font-size: 0.9rem;
+            color: #1f2937;
+            word-break: break-word;
+        }
+
+        .empty-history {
+            text-align: center;
+            color: #9ca3af;
+            font-size: 0.9rem;
+            padding: 10px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>Mening Kayfiyatim</h1>
+        <p class="subtitle">Bugungi holatingiz qanday?</p>
+        <p class="author">Muallif: <strong>Botirov Boburjon</strong></p>
+
+        <!-- Kayfiyatni tanlash paneli -->
+        <div class="mood-selector">
+            <button class="mood-btn" onclick="selectMood('😁', 'Ajoyib', this)">😁</button>
+            <button class="mood-btn" onclick="selectMood('😊', 'Yaxshi', this)">😊</button>
+            <button class="mood-btn" onclick="selectMood('😐', 'O\'rta', this)">😐</button>
+            <button class="mood-btn" onclick="selectMood('😔', 'Xafa', this)">😔</button>
+            <button class="mood-btn" onclick="selectMood('😡', 'Jahldor', this)">😡</button>
+        </div>
+
+        <!-- Izoh yozish va saqlash -->
+        <div class="form-group">
+            <label for="mood-note">Bugun nima bo'ldi? (Izoh qoldiring)</label>
+            <textarea id="mood-note" placeholder="Fikr va mulohazalaringizni yozing..."></textarea>
+        </div>
+
+        <button class="save-btn" onclick="saveMood()">Kayfiyatni saqlash</button>
+
+        <!-- Tarix -->
+        <div class="history-section">
+            <h3>Kayfiyat tarixi</h3>
+            <div class="history-list" id="history-list">
+                <!-- JavaScript orqali to'ldiriladi -->
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let selectedEmoji = '';
+        let selectedMoodName = '';
+
+        // Kayfiyat tugmasini bosganda ishlaydiganfunksiya
+        function selectMood(emoji, name, element) {
+            // Barcha tugmalardan 'selected' klassini olib tashlash
+            document.querySelectorAll('.mood-btn').forEach(btn => {
+                btn.classList.remove('selected');
+            });
+
+            // Bosilganiga qo'shish
+            element.classList.add('selected');
+            selectedEmoji = emoji;
+            selectedMoodName = name;
+        }
+
+        // Kayfiyatni saqlash
+        function saveMood() {
+            if (!selectedEmoji) {
+                alert("Iltimos, avval kayfiyatingizni bildiruvchi emojini tanlang!");
+                return;
+            }
+
+            const noteText = document.getElementById('mood-note').value.trim();
+            const now = new Date();
+            const dateString = now.toLocaleDateString('uz-UZ', { 
+                year: 'numeric', 
+                month: 'long', 
+                day: 'numeric', 
+                hour: '2-digit', 
+                minute: '2-digit' 
+            });
+
+            const newEntry = {
+                emoji: selectedEmoji,
+                name: selectedMoodName,
+                note: noteText || "Izoh yozilmagan",
+                date: dateString
+            };
+
+            // LocalStorage'dan mavjud ma'lumotlarni olish
+            let history = JSON.parse(localStorage.getItem('mood_history_botirov')) || [];
+            
+            // Yangisini boshiga qo'shish
+            history.unshift(newEntry);
+
+            // Saqlash
+            localStorage.setItem('mood_history_botirov', JSON.stringify(history));
+
+            // Formani tozalash
+            document.querySelectorAll('.mood-btn').forEach(btn => btn.classList.remove('selected'));
+            document.getElementById('mood-note').value = '';
+            selectedEmoji = '';
+            selectedMoodName = '';
+
+            // Ro'yxatni yangilash
+            loadHistory();
+            alert("Kayfiyatingiz muvaffaqiyatli saqlandi!");
+        }
+
+        // Tarixni yuklash va chiqarish
+        function loadHistory() {
+            const historyListEl = document.getElementById('history-list');
+            const history = JSON.parse(localStorage.getItem('mood_history_botirov')) || [];
+
+            if (history.length === 0) {
+                historyListEl.innerHTML = '<div class="empty-history">Hozircha saqlangan kayfiyatlar yo\'q.</div>';
+                return;
+            }
+
+            historyListEl.innerHTML = '';
+            history.forEach(item => {
+                const itemEl = document.createElement('div');
+                itemEl.className = 'history-item';
+                itemEl.innerHTML = `
+                    <div class="history-mood">${item.emoji}</div>
+                    <div class="history-content">
+                        <div class="history-date">${item.date} — <strong>${item.name}</strong></div>
+                        <div class="history-note">${item.note}</div>
+                    </div>
+                `;
+                historyListEl.appendChild(itemEl);
+            });
+        }
+
+        // Sahifa yuklanganda tarixlarni chiqarish
+        loadHistory();
+    </script>
+</body>
+</html>
